@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>游戏资源配置助手</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 1.5em;
+      color: #667eea;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #667eea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 1.1em;
+      color: #333;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .form-group small {
+      display: block;
+      color: #666;
+      margin-top: 5px;
+      font-size: 0.9em;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1em;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.8em;
+      transition: all 0.3s;
+    }
+
+    .clear-btn:hover {
+      background: #ff5252;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .btn-success {
+      background: #51cf66;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #40c057;
+    }
+
+    .output-section {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .output-title {
+      font-size: 1.3em;
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 0.95em;
+      line-height: 1.6;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-block pre {
+      margin: 0;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: all 0.3s;
+    }
+
+    .copy-btn:hover {
+      background: #5568d3;
+    }
+
+    .copy-btn.copied {
+      background: #51cf66;
+    }
+
+    .alert {
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alert-info {
+      background: #d0ebff;
+      color: #1971c2;
+      border-left: 4px solid #1971c2;
+    }
+
+    .alert-warning {
+      background: #fff3bf;
+      color: #f59f00;
+      border-left: 4px solid #f59f00;
+    }
+
+    .alert-success {
+      background: #d3f9d8;
+      color: #2f9e44;
+      border-left: 4px solid #2f9e44;
+    }
+
+    .validation-message {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      display: none;
+    }
+
+    .validation-message.show {
+      display: block;
+    }
+
+    .validation-message.error {
+      background: #ffe3e3;
+      color: #c92a2a;
+    }
+
+    .validation-message.success {
+      background: #d3f9d8;
+      color: #2f9e44;
+    }
+
+    .templates {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .template-card {
+      background: white;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .template-card:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .template-card h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+    }
+
+    .template-card p {
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    .emoji {
+      font-size: 1.2em;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 1.8em;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    .keyword {
+      color: #569cd6;
+    }
+
+    .string {
+      color: #ce9178;
+    }
+
+    .property {
+      color: #9cdcfe;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><span class="emoji">🎨</span> 游戏资源配置助手</h1>
+      <p>无需手写代码，可视化生成资源配置</p>
+    </div>
+
+    <div class="content">
+      <!-- 使用说明 -->
+      <div class="alert alert-info">
+        <span class="emoji">💡</span>
+        <div>
+          <strong>使用说明：</strong> 填写你的资源文件路径，点击"生成配置"，然后复制代码粘贴到 <code>js/constants.js</code> 文件的 ASSETS 部分。
+        </div>
+      </div>
+
+      <!-- 快速模板 -->
+      <div class="section">
+        <div class="section-title">
+          <span class="emoji">⚡</span>
+          快速模板
+        </div>
+        <div class="templates">
+          <div class="template-card" onclick="loadTemplate('default')">
+            <h3>🎮 默认配置</h3>
+            <p>使用默认文件名的完整配置</p>
+          </div>
+          <div class="template-card" onclick="loadTemplate('minimal')">
+            <h3>📦 极简模式</h3>
+            <p>不使用任何资源，纯色方块</p>
+          </div>
+          <div class="template-card" onclick="loadTemplate('space')">
+            <h3>🚀 太空主题</h3>
+            <p>太空飞船与陨石</p>
+          </div>
+          <div class="template-card" onclick="loadTemplate('ninja')">
+            <h3>🥷 忍者主题</h3>
+            <p>忍者与手里剑</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 配置表单 -->
+      <div class="section">
+        <div class="section-title">
+          <span class="emoji">📝</span>
+          自定义配置
+        </div>
+
+        <!-- 图片资源 -->
+        <div class="form-group">
+          <label for="playerImage"><span class="emoji">👤</span> 玩家图片路径</label>
+          <div class="input-wrapper">
+            <input type="text" id="playerImage" placeholder="例如：assets/images/player.png" oninput="validateInput(this)">
+            <button class="clear-btn" onclick="clearInput('playerImage')">清空</button>
+          </div>
+          <small>建议尺寸：60×60 像素，PNG 格式（支持透明）。留空则使用默认红色方块。</small>
+          <div class="validation-message" id="playerImage-validation"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="enemyImage"><span class="emoji">👾</span> 敌人图片路径</label>
+          <div class="input-wrapper">
+            <input type="text" id="enemyImage" placeholder="例如：assets/images/enemy.png" oninput="validateInput(this)">
+            <button class="clear-btn" onclick="clearInput('enemyImage')">清空</button>
+          </div>
+          <small>建议尺寸：50×50 像素，PNG 格式。留空则使用默认蓝色方块。</small>
+          <div class="validation-message" id="enemyImage-validation"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="backgroundImage"><span class="emoji">🖼️</span> 背景图片路径</label>
+          <div class="input-wrapper">
+            <input type="text" id="backgroundImage" placeholder="例如：assets/images/background.png" oninput="validateInput(this)">
+            <button class="clear-btn" onclick="clearInput('backgroundImage')">清空</button>
+          </div>
+          <small>建议尺寸：1600×900 像素（16:9 比例），JPG 或 PNG 格式。留空则使用渐变色背景。</small>
+          <div class="validation-message" id="backgroundImage-validation"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="groundImage"><span class="emoji">🏞️</span> 地面图片路径</label>
+          <div class="input-wrapper">
+            <input type="text" id="groundImage" placeholder="例如：assets/images/ground.png" oninput="validateInput(this)">
+            <button class="clear-btn" onclick="clearInput('groundImage')">清空</button>
+          </div>
+          <small>任意尺寸（会自动平铺）。留空则使用纯色地面。</small>
+          <div class="validation-message" id="groundImage-validation"></div>
+        </div>
+
+        <!-- 音效资源 -->
+        <div class="form-group">
+          <label for="jumpSound"><span class="emoji">🔊</span> 跳跃音效路径</label>
+          <div class="input-wrapper">
+            <input type="text" id="jumpSound" placeholder="例如：assets/audio/jump.mp3" oninput="validateInput(this)">
+            <button class="clear-btn" onclick="clearInput('jumpSound')">清空</button>
+          </div>
+          <small>支持 MP3、WAV、OGG 格式。建议 0.5 秒左右。留空则静音。</small>
+          <div class="validation-message" id="jumpSound-validation"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="hitSound"><span class="emoji">💥</span> 碰撞音效路径</label>
+          <div class="input-wrapper">
+            <input type="text" id="hitSound" placeholder="例如：assets/audio/hit.mp3" oninput="validateInput(this)">
+            <button class="clear-btn" onclick="clearInput('hitSound')">清空</button>
+          </div>
+          <small>支持 MP3、WAV、OGG 格式。建议 1 秒左右。留空则静音。</small>
+          <div class="validation-message" id="hitSound-validation"></div>
+        </div>
+
+        <!-- 按钮组 -->
+        <div class="button-group">
+          <button class="btn btn-primary" onclick="generateConfig()">
+            <span class="emoji">✨</span>
+            生成配置
+          </button>
+          <button class="btn btn-secondary" onclick="resetForm()">
+            <span class="emoji">🔄</span>
+            重置
+          </button>
+        </div>
+      </div>
+
+      <!-- 输出区域 -->
+      <div class="output-section" id="outputSection" style="display: none;">
+        <div class="output-title">
+          <span class="emoji">📋</span>
+          生成的配置代码
+        </div>
+        <div class="alert alert-success">
+          <span class="emoji">✅</span>
+          配置代码已生成！请复制下面的代码，粘贴到 <code>js/constants.js</code> 文件中的 ASSETS 部分。
+        </div>
+        <div class="code-block" id="codeBlock">
+          <button class="copy-btn" onclick="copyCode()">复制代码</button>
+          <pre id="codeOutput"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>💡 提示：生成配置后，记得保存 constants.js 文件并刷新浏览器（Ctrl + F5）</p>
+      <p style="margin-top: 10px;">📚 更多帮助请查看：<a href="快速配置指南.md" style="color: #667eea;">快速配置指南</a> | <a href="资源替换完全教程.md" style="color: #667eea;">完全教程</a></p>
+    </div>
+  </div>
+
+  <script>
+    // 模板数据
+    const templates = {
+      default: {
+        playerImage: 'assets/images/player.png',
+        enemyImage: 'assets/images/enemy.png',
+        backgroundImage: 'assets/images/background.png',
+        groundImage: 'assets/images/ground.png',
+        jumpSound: 'assets/audio/jump.mp3',
+        hitSound: 'assets/audio/hit.mp3'
+      },
+      minimal: {
+        playerImage: '',
+        enemyImage: '',
+        backgroundImage: '',
+        groundImage: '',
+        jumpSound: '',
+        hitSound: ''
+      },
+      space: {
+        playerImage: 'assets/images/spaceship.png',
+        enemyImage: 'assets/images/asteroid.png',
+        backgroundImage: 'assets/images/stars.jpg',
+        groundImage: 'assets/images/moon-surface.png',
+        jumpSound: 'assets/audio/rocket-boost.mp3',
+        hitSound: 'assets/audio/explosion.mp3'
+      },
+      ninja: {
+        playerImage: 'assets/images/ninja.png',
+        enemyImage: 'assets/images/shuriken.png',
+        backgroundImage: 'assets/images/bamboo-forest.jpg',
+        groundImage: 'assets/images/bamboo-floor.png',
+        jumpSound: 'assets/audio/whoosh.wav',
+        hitSound: 'assets/audio/slash.mp3'
+      }
+    };
+
+    // 加载模板
+    function loadTemplate(templateName) {
+      const template = templates[templateName];
+      if (template) {
+        document.getElementById('playerImage').value = template.playerImage;
+        document.getElementById('enemyImage').value = template.enemyImage;
+        document.getElementById('backgroundImage').value = template.backgroundImage;
+        document.getElementById('groundImage').value = template.groundImage;
+        document.getElementById('jumpSound').value = template.jumpSound;
+        document.getElementById('hitSound').value = template.hitSound;
+
+        // 验证所有输入
+        ['playerImage', 'enemyImage', 'backgroundImage', 'groundImage', 'jumpSound', 'hitSound'].forEach(id => {
+          validateInput(document.getElementById(id));
+        });
+
+        // 显示提示
+        alert('✅ 模板已加载！点击"生成配置"即可获取代码。');
+      }
+    }
+
+    // 验证输入
+    function validateInput(input) {
+      const value = input.value.trim();
+      const id = input.id;
+      const validationEl = document.getElementById(id + '-validation');
+
+      if (value === '') {
+        validationEl.className = 'validation-message';
+        validationEl.textContent = '';
+        return true;
+      }
+
+      // 检查是否是网络路径
+      if (value.startsWith('http://') || value.startsWith('https://')) {
+        validationEl.className = 'validation-message success show';
+        validationEl.textContent = '✅ 网络路径格式正确（可能会遇到跨域问题）';
+        return true;
+      }
+
+      // 检查本地路径
+      if (!value.startsWith('assets/')) {
+        validationEl.className = 'validation-message error show';
+        validationEl.textContent = '❌ 路径应该以 assets/ 开头';
+        return false;
+      }
+
+      // 检查文件扩展名
+      const imageExts = ['.png', '.jpg', '.jpeg', '.gif', '.webp'];
+      const audioExts = ['.mp3', '.wav', '.ogg'];
+      const isImage = id.includes('Image');
+      const isAudio = id.includes('Sound');
+
+      if (isImage) {
+        const hasValidExt = imageExts.some(ext => value.toLowerCase().endsWith(ext));
+        if (!hasValidExt) {
+          validationEl.className = 'validation-message error show';
+          validationEl.textContent = '❌ 图片格式应该是：.png, .jpg, .gif, .webp';
+          return false;
+        }
+      }
+
+      if (isAudio) {
+        const hasValidExt = audioExts.some(ext => value.toLowerCase().endsWith(ext));
+        if (!hasValidExt) {
+          validationEl.className = 'validation-message error show';
+          validationEl.textContent = '❌ 音频格式应该是：.mp3, .wav, .ogg';
+          return false;
+        }
+      }
+
+      // 检查反斜杠
+      if (value.includes('\\')) {
+        validationEl.className = 'validation-message error show';
+        validationEl.textContent = '❌ 请使用正斜杠 / 而不是反斜杠 \\';
+        return false;
+      }
+
+      validationEl.className = 'validation-message success show';
+      validationEl.textContent = '✅ 路径格式正确';
+      return true;
+    }
+
+    // 清空输入
+    function clearInput(id) {
+      document.getElementById(id).value = '';
+      const validationEl = document.getElementById(id + '-validation');
+      validationEl.className = 'validation-message';
+      validationEl.textContent = '';
+    }
+
+    // 生成配置
+    function generateConfig() {
+      const playerImage = document.getElementById('playerImage').value.trim();
+      const enemyImage = document.getElementById('enemyImage').value.trim();
+      const backgroundImage = document.getElementById('backgroundImage').value.trim();
+      const groundImage = document.getElementById('groundImage').value.trim();
+      const jumpSound = document.getElementById('jumpSound').value.trim();
+      const hitSound = document.getElementById('hitSound').value.trim();
+
+      // 生成代码
+      const code = `export const ASSETS = {
+  PLAYER_IMAGE: '${playerImage}',
+  ENEMY_IMAGE: '${enemyImage}',
+  BACKGROUND_IMAGE: '${backgroundImage}',
+  GROUND_IMAGE: '${groundImage}',
+  JUMP_SOUND: '${jumpSound}',
+  HIT_SOUND: '${hitSound}'
+};`;
+
+      // 显示代码（带语法高亮）
+      const highlightedCode = highlightCode(code);
+      document.getElementById('codeOutput').innerHTML = highlightedCode;
+      document.getElementById('outputSection').style.display = 'block';
+
+      // 滚动到输出区域
+      document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 代码语法高亮
+    function highlightCode(code) {
+      return code
+        .replace(/(export|const)/g, '<span class="keyword">$1</span>')
+        .replace(/(ASSETS|PLAYER_IMAGE|ENEMY_IMAGE|BACKGROUND_IMAGE|GROUND_IMAGE|JUMP_SOUND|HIT_SOUND)/g, '<span class="property">$1</span>')
+        .replace(/('.*?')/g, '<span class="string">$1</span>');
+    }
+
+    // 复制代码
+    function copyCode() {
+      const code = document.getElementById('codeOutput').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ 已复制！';
+        btn.classList.add('copied');
+
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(err => {
+        alert('复制失败，请手动复制代码');
+      });
+    }
+
+    // 重置表单
+    function resetForm() {
+      if (confirm('确定要重置所有输入吗？')) {
+        ['playerImage', 'enemyImage', 'backgroundImage', 'groundImage', 'jumpSound', 'hitSound'].forEach(id => {
+          clearInput(id);
+        });
+        document.getElementById('outputSection').style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
+
+
